@@ -6,7 +6,7 @@
 
 > 把 DSH 的 token 账单，变成一条鱼的衣柜。
 
-当前版本：`3.2.1`（v3.2.1 **3.2.0 收尾补丁**：首屏解码并行化（base 页图集与 rig.bin 并行 fetch+decode，像素零变化）+ UV 定点精度 1e-5→1e-7（消除图集拆页后的亚像素重采样差异；资产 v26 / 页面 v29）。此前 v3.2.0 为 P1 性能第二步（lazy 5 页图集 + rig.bin 二进制 + brotli，首屏 chibi 0.96MiB/girl 0.80MiB），变更见 [CHANGELOG](CHANGELOG.md)）
+当前版本：`3.2.2`（v3.2.2 仅更新 DSH 兼容声明到 `0.3.0-rc.2`，无运行时代码变更。此前 v3.2.1 **3.2.0 收尾补丁**：首屏解码并行化（base 页图集与 rig.bin 并行 fetch+decode，像素零变化）+ UV 定点精度 1e-5→1e-7（消除图集拆页后的亚像素重采样差异；资产 v26 / 页面 v29）。此前 v3.2.0 为 P1 性能第二步（lazy 5 页图集 + rig.bin 二进制 + brotli，首屏 chibi 0.96MiB/girl 0.80MiB），变更见 [CHANGELOG](CHANGELOG.md)）
 
 **🆕 v2.0.0（2.5D-only，破坏性变更）**：装好插件后，DSH 侧边栏会出现 **🎀 换装间**，点开即玩——**左边舞台 + 右边衣柜**的经典换装布局；角色是**自研 WebGL2 2.5D 动态看板娘**（65 骨 / 15 弹簧链、LBS 蒙皮、头部跟随 / 歪头 / 点头、呼吸、发丝与裙摆物理、眨眼 / 笑眼 / 口型、双身形在线切换），**不再有 DOM 分层纸娃娃**（旧 DOM 渲染路径已按用户拍板删除）；**Q版 / 少女版双身形**，上衣 2（卫衣 / 水手服）× 下装 2（格纹 / 深蓝百褶）任意混搭 + 经典女仆长裙，另有 6 张场景背景、4 种粒子特效。养女儿向互动保留：摸摸头、喂食（消耗鱼粮）、心情、亲密度、每日问候、待机台词，与鱼粮经济联动。**需要浏览器支持 WebGL2**；不支持时换装间只显示文字提示（不做静态人物兜底），详见 `docs/dress-up/2.5D-RUNTIME.md`。**真机性能未测。**
 
@@ -40,7 +40,7 @@ DeepSeek Harness 插件：agent 每花掉一次 token，你的大肥鱼就**吃�
 
 ## 安装
 
-需要 Node.js `>= 22.5` 和可用的 DeepSeek Harness（本版在 DSH `0.2.1-rc.2` 上实测）。
+需要 Node.js `>= 22.5` 和可用的 DeepSeek Harness（兼容声明已含 DSH `0.3.0-rc.2`；最近实测基线为 `0.2.1-rc.2`）。
 
 ```sh
 # 装进你正在用的 profile（web / tui / headless 按需替换）
@@ -214,7 +214,7 @@ dsh-feiyu-report --sheet            # 渲染整个衣柜目录页
 
 ## 兼容性与测试
 
-- DSH `>= 0.1.0`（本版在 `0.2.1-rc.2` 实测）
+- DSH `>= 0.1.0`（兼容声明已含 `0.3.0-rc.2`；最近实测基线 `0.2.1-rc.2`）
 - Node.js `>= 22.5`，零运行时依赖
 - `npm run verify` = `tsc --checkJs` 类型检查 + **260+ 个**单元/集成测试（定价、经济、状态迁移、渲染、PNG、命令、CLI、换装间静态路由、2.5D 资产契约/图集完整性、manifest v8、无 WebGL2 纯文本提示、DIY 守卫/代理/预算/缓存/成层/IndexedDB 记录/`.dshskin`、M5 互动/经济、资产构建确定性）
 
@@ -248,7 +248,7 @@ npm run verify
 - **v3.1.0**：**首屏加载体验 + 三缺陷修复**（自动 hi 设备 lo 先出首帧、hi 后台热切换；加载态提示/预加载/immutable 缓存/后台 prefetch；artfix 颈部 overlay 收窄到真实颈轮廓（girl 提亮+软化下颌线）与 8 套服装 16 层手心残留清除；源包 assets-v4；资产 v23 / 页面 v26）
 - **v3.0.0**：**2.5D paper-doll 资产重做**（每套服装 2 个整层 drawable：top z=64 / skirt z=30、全画布单网格；rig drawables chibi 69→48 / girl 70→49；清除服装烘入假脖子、领口露真实素体颈；素体颈部一次性重绘 overlay（W8）lo/hi 双 tier 合成；旧存档/旧 DIY pack 旧分件→整层 id 映射；视觉门禁新增 neck 区域 80 张 baseline；资产 v22 / 页面 v25）
 - **v3.2.x（收尾，规划）**：解码/上传 offload（createImageBitmap/Worker）、性能门禁进 CI（GitHub Actions）、可选 UV 精度 1e-7（消除 v3.2.0 图集拆分引入的子像素重采样差异）、真机抽测（D-008，需用户配合）；详见 HANDOFF §30（本机 `/home/ubuntu/dsh/FEIYU-HANDOFF.md`）
-- **下一步 · 4.0.0（槽位底座；Phase 0 契约已完成 2026-11-27）**：通用槽位体系（头饰/耳饰/项链/鞋/袜/手持先行，裤装后置）+ socket 骨骼锚定 + **lazy 页分组泛化** + 两套验证穿搭（日常通勤 / 水手运动）+ **服装/配饰 2x 为硬需求**（hi 显存预算重估）+ 首屏默认造型 lo ≤1.2MB（配饰首帧后 200ms 补齐+淡入）；真机数据（D-008）用户决定不做（wontfix，性能以 headless 为准）。**Phase 0 交付**：[SLOT-REGISTRY 契约](docs/dress-up/SLOT-REGISTRY.md)（`slot-registry.json` 单一真相）+ [lazy 页泛化 ADR](docs/dress-up/ADR-4.0-SLOTS.md) + 假耳饰 socket/mirror/页选择 spike（`.scratch/p0-slot-spike/`）；页泛化代码实施在 **3.3.0**（当前 v3.2.1 未改）。执行计划 [docs/PLAN-4.0-SLOTS.md](docs/PLAN-4.0-SLOTS.md)；遗留 D-002/D-003/D-004/D-005/D-010/D-011/D-020 见 [QA 登记表](docs/QA-REGISTRY.md)
+- **下一步 · 4.0.0（槽位底座；Phase 0 契约已完成 2026-11-27）**：通用槽位体系（头饰/耳饰/项链/鞋/袜/手持先行，裤装后置）+ socket 骨骼锚定 + **lazy 页分组泛化** + 两套验证穿搭（日常通勤 / 水手运动）+ **服装/配饰 2x 为硬需求**（hi 显存预算重估）+ 首屏默认造型 lo ≤1.2MB（配饰首帧后 200ms 补齐+淡入）；真机数据（D-008）用户决定不做（wontfix，性能以 headless 为准）。**Phase 0 交付**：[SLOT-REGISTRY 契约](docs/dress-up/SLOT-REGISTRY.md)（`slot-registry.json` 单一真相）+ [lazy 页泛化 ADR](docs/dress-up/ADR-4.0-SLOTS.md) + 假耳饰 socket/mirror/页选择 spike（`.scratch/p0-slot-spike/`）；页泛化代码实施在 **3.3.0**（当前 v3.2.2 未改）。执行计划 [docs/PLAN-4.0-SLOTS.md](docs/PLAN-4.0-SLOTS.md)；遗留 D-002/D-003/D-004/D-005/D-010/D-011/D-020 见 [QA 登记表](docs/QA-REGISTRY.md)
 - **之后**：皮肤包社区交换码、DIY 图像分类器补强、**4.1 上传图批量生成穿搭**（依赖 4.0 稳定）
 - 更远：多鱼塘（多会话鱼）、每日小任务；把 `dsh-memory-gate` 的记忆做成「鱼记得你说过什么」，但依然只读聚合摘要
 

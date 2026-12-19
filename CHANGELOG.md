@@ -2,6 +2,14 @@
 
 > 文档路径说明（W0，2026-11-05）：下文历史条目中的 `docs/dress-up/LAYER-ARCHITECTURE.md`、`LAYER-MODEL.md`、`PROMPTS.md`、`PLAN-2.5D-RIG.md`、`RENDERING-EFFECT-EVALUATION.md`、`DIY-UPLOAD.md` 均已归档到 [`docs/archive/`](docs/archive/README.md)（原因与现行替代见该索引）。历史条目原文保留不改，仅作当时发布记录。
 
+## 3.2.2 — 2026-12-18
+
+「DSH 兼容声明更新到 0.3.0-rc.2」
+
+### 改动
+- `package.json`：`dsh.compatibility.dsh` 追加 `^0.3.0-rc.2`，`dsh.compatibility.dshReleases` 新增 `"0.3.0-rc.2": "compatible"`。
+- 无运行时代码变更；本版发布新的 npm 元数据，并同步 README 中的兼容声明。
+
 ## 3.2.1 — 2026-11-13
 
 「3.2.0 收尾补丁：首屏解码并行化 + UV 定点精度 1e-5→1e-7（性能门禁 CI 因 GitHub token scope 暂缓）」
