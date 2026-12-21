@@ -293,7 +293,7 @@ export function buildSkinManifest(record) {
 		},
 		license: {
 			garment: '衣服图片版权归上传者/分享者所有；导入即表示仅本地个人使用。',
-			code: 'MIT (dsh-feiyu-wardrobe)',
+			code: 'MITNC-1.0 (dsh-feiyu-wardrobe)',
 		},
 	};
 }

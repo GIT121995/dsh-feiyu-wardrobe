@@ -1,7 +1,7 @@
 # 🐋 大肥鱼衣橱 · dsh-feiyu-wardrobe
 
 [![npm](https://img.shields.io/npm/v/dsh-feiyu-wardrobe.svg)](https://www.npmjs.com/package/dsh-feiyu-wardrobe)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![dsh](https://img.shields.io/badge/DSH-plugin-5BE7F0.svg)](https://github.com/deepseek-ai/deepseek-harness)
 
 > 把 DSH 的 token 账单，变成一条鱼的衣柜。
@@ -281,4 +281,4 @@ bin/             dsh-feiyu-report CLI
 
 ## License
 
-MIT。见 [LICENSE](LICENSE)。
+本项目采用 **MITNC-1.0（MIT + NO CLAUDE）**，source-available（非 OSI 开源许可）。详见 [LICENSE](LICENSE)，背景见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
